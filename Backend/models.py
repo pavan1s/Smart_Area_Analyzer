@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float
+from sqlalchemy import Column, Integer, String, Float, Text
 from database import Base
 
 
@@ -43,7 +43,7 @@ class DecorationItem(Base):
 class SavedEvent(Base):
     __tablename__ = "saved_events"
     id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, index=True)              # ← ADD THIS
+    user_id = Column(Integer, index=True)
     venue_name = Column(String(100), default="Untitled")
     length = Column(Float, nullable=False)
     width = Column(Float, nullable=False)
@@ -51,6 +51,8 @@ class SavedEvent(Base):
     seating = Column(String(50), nullable=False)
     budget = Column(Float, nullable=False)
     capacity = Column(Integer, nullable=False)
+    guests = Column(Integer, default=0)
+    layout_json = Column(Text, default="")
     created_at = Column(String(50))
     
 class User(Base):
@@ -60,4 +62,5 @@ class User(Base):
     email = Column(String(120), unique=True, nullable=False, index=True)
     name = Column(String(80), nullable=False)
     password_hash = Column(String(255), nullable=False)
+    role = Column(String(20), default="user")
     created_at = Column(String(50))

@@ -1,147 +1,136 @@
-import { Canvas } from '@react-three/fiber'
-import { OrbitControls, Sphere, Cylinder, Text } from '@react-three/drei'
-import { useMemo } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
+import { OrbitControls, ContactShadows } from '@react-three/drei'
+import { memo, useEffect, useMemo, useState } from 'react'
+import { getThemePalette } from './three/themePalettes'
+import { BanquetChair } from './three/ChairModel'
+import { RoundBanquetTable, DiningBanquetTable } from './three/TableModels'
+import { StageModel } from './three/StageModels'
+import { ZoneModel } from './three/ZoneModels'
+import { RoomEnvironment, ROOM_WALL_H } from './three/RoomEnvironment'
 
-// ─── 3D DECORATIONS ENGINE ───
-function Decorations({ theme, venue }) {
-  const w = venue.width
-  const l = venue.length
+function CameraRig({ preset, venue }) {
+  const { camera } = useThree()
+  const span = Math.max(venue.width || 30, venue.length || 40)
 
-  const themeConfig = useMemo(() => {
-    switch (theme) {
-      case 'Wedding':
-        return { drape: '#f8fafc', lights: '#fde047', stageColor: '#e2e8f0' }
-      case 'Birthday':
-        return { drape: '#f472b6', lights: '#38bdf8', stageColor: '#fb923c' }
-      case 'Housewarming':
-        return { drape: '#fcd34d', lights: '#f87171', stageColor: '#fb923c' }
-      default:
-        return { drape: '#cbd5e1', lights: '#fde047', stageColor: '#a78bfa' }
+  useEffect(() => {
+    if (preset === 'top') {
+      camera.position.set(0, span * 1.45, 0.01)
+    } else if (preset === 'stage') {
+      camera.position.set(0, span * 0.36, span * 0.85)
+    } else {
+      camera.position.set(span * 0.85, span * 0.85, span * 0.95)
     }
-  }, [theme])
+    camera.lookAt(0, 0, 0)
+  }, [preset, span, camera])
 
-  return (
-    <group>
-      {/* Ceiling Drapes */}
-      <mesh position={[0, 12, 0]}>
-        <boxGeometry args={[w, 0.2, l]} />
-        <meshStandardMaterial color={themeConfig.drape} transparent opacity={0.4} />
-      </mesh>
-
-      {/* Backdrop Wall */}
-      <mesh position={[0, 6, -l / 2 + 0.5]}>
-        <boxGeometry args={[w, 12, 0.5]} />
-        <meshStandardMaterial color={themeConfig.drape} />
-      </mesh>
-
-      {/* Floral Pillars */}
-      <Cylinder args={[1, 1, 8]} position={[-w / 2 + 1, 4, -l / 2 + 1]}>
-        <meshStandardMaterial color={themeConfig.stageColor} />
-      </Cylinder>
-      <Cylinder args={[1, 1, 8]} position={[w / 2 - 1, 4, -l / 2 + 1]}>
-        <meshStandardMaterial color={themeConfig.stageColor} />
-      </Cylinder>
-      <Cylinder args={[1, 1, 8]} position={[-w / 2 + 1, 4, l / 2 - 1]}>
-        <meshStandardMaterial color={themeConfig.stageColor} />
-      </Cylinder>
-      <Cylinder args={[1, 1, 8]} position={[w / 2 - 1, 4, l / 2 - 1]}>
-        <meshStandardMaterial color={themeConfig.stageColor} />
-      </Cylinder>
-
-      {/* String Lights */}
-      {Array.from({ length: 20 }).map((_, i) => (
-        <Sphere key={i} args={[0.3, 16, 16]} position={[
-          (Math.random() - 0.5) * (w - 2), 
-          10 + Math.random() * 2, 
-          (Math.random() - 0.5) * (l - 2)
-        ]}>
-          <meshStandardMaterial color={themeConfig.lights} emissive={themeConfig.lights} emissiveIntensity={2} />
-        </Sphere>
-      ))}
-    </group>
-  )
+  return null
 }
 
-function Block3D({ block, venue }) {
+function Block3D({ block, venue, palette }) {
   const x = block.x + block.w / 2 - venue.width / 2
   const z = block.y + block.h / 2 - venue.length / 2
 
-  let height = 0.5
-  let color = block.color || '#38bdf8'
-  let yPos = height / 2
-
   if (block.type === 'stage') {
-    height = 2.5 
-    yPos = height / 2
-    color = '#a78bfa'
-  } else if (block.type === 'furniture') {
-    height = 1.0 
-    yPos = height / 2
-    color = block.name.includes('Round') ? '#38bdf8' : '#4ade80'
-    
-    if (block.name.includes('Round') || (block.w === block.h && block.w >= 4)) {
-      return (
-        <mesh position={[x, yPos, z]}>
-          <cylinderGeometry args={[block.w / 2, block.w / 2, height, 32]} />
-          <meshStandardMaterial color={color} />
-        </mesh>
-      )
-    }
-  } else if (block.type === 'aisle') {
-    height = 0.05
-    yPos = 0.02
-    color = '#334155'
-    } else if (block.type === 'zone') {
-    height = 0.2
-    yPos = 0.1
-    if (block.name === 'Food') color = '#fb923c'
-    if (block.name === 'Photo') color = '#f472b6'
-    if (block.name === 'Entrance') color = '#38bdf8'
+    return <StageModel position={[x, 0, z]} block={block} palette={palette} />
   }
 
-  return (
-    <mesh position={[x, yPos, z]}>
-      <boxGeometry args={[block.w, height, block.h]} />
-      <meshStandardMaterial color={color} />
-    </mesh>
-  )
+  if (block.type === 'aisle') {
+    return (
+      <mesh position={[x, 0.025, z]} receiveShadow>
+        <boxGeometry args={[block.w, 0.04, block.h]} />
+        <meshStandardMaterial color={palette.runner} opacity={0.88} transparent />
+      </mesh>
+    )
+  }
+
+  if (block.type === 'obstacle') {
+    return (
+      <mesh position={[x, ROOM_WALL_H / 2, z]} castShadow receiveShadow>
+        <boxGeometry args={[block.w, ROOM_WALL_H, block.h]} />
+        <meshStandardMaterial color="#64748b" roughness={0.8} />
+      </mesh>
+    )
+  }
+
+  if (block.type === 'zone') {
+    return <ZoneModel position={[x, 0, z]} block={block} palette={palette} />
+  }
+
+  const isRound = block.name.includes('Round') || block.name.includes('Cocktail')
+  if (isRound) {
+    return <RoundBanquetTable position={[x, 0, z]} block={block} palette={palette} />
+  }
+
+  if (block.seats === 1 && block.w <= 2.5 && block.h <= 2.5) {
+    const rotRad = ((block.rotation || 0) * Math.PI) / 180 + Math.PI
+    return <BanquetChair position={[x, 0, z]} rotationY={rotRad} palette={palette} />
+  }
+
+  return <DiningBanquetTable position={[x, 0, z]} block={block} palette={palette} />
 }
 
-export default function ThreeLayout({ layout, venue, seating, theme }) {
+const ThreeLayout = memo(function ThreeLayout({ layout, venue, theme = 'Birthday' }) {
+  const [preset, setPreset] = useState('iso')
+  const [showDrapes, setShowDrapes] = useState(false)
+  const palette = useMemo(() => getThemePalette(theme), [theme])
+
   if (!layout || !layout.blocks) {
     return (
-      <div style={{ height: '500px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0b1424', borderRadius: 12 }}>
+      <div style={{ height: '480px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-input)', borderRadius: 12, border: '1px solid var(--border)' }}>
         <p className="muted">Loading 3D Venue...</p>
       </div>
     )
   }
 
-  // ─── FIXED: Variables are properly defined here ───
-  const floorW = venue.width
-  const floorL = venue.length
-  const camDistance = Math.max(floorW, floorL) * 1.5
+  const camDistance = Math.max(venue.width, venue.length) * 1.15
 
   return (
-    <div style={{ width: '100%', height: '500px', background: '#0b1424', borderRadius: 12, overflow: 'hidden', border: '1px solid #1e293b' }}>
-      <Canvas camera={{ position: [0, camDistance, camDistance], fov: 50 }}>
-        <ambientLight intensity={0.7} />
-        <directionalLight position={[20, 40, 20]} intensity={1.5} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="studio-bar">
+        <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+          <button type="button" className={`chip ${preset === 'iso' ? 'active' : ''}`} onClick={() => setPreset('iso')}>Isometric</button>
+          <button type="button" className={`chip ${preset === 'top' ? 'active' : ''}`} onClick={() => setPreset('top')}>Top-Down</button>
+          <button type="button" className={`chip ${preset === 'stage' ? 'active' : ''}`} onClick={() => setPreset('stage')}>Stage View</button>
+        </div>
 
-        <Decorations theme={theme} venue={venue} />
+        <button
+          type="button"
+          className={`chip ${showDrapes ? 'active' : ''}`}
+          style={{ marginLeft: 'auto' }}
+          onClick={() => setShowDrapes(v => !v)}
+        >
+          {showDrapes ? 'Hide Drapes' : 'Show Drapes'}
+        </button>
+      </div>
 
-        {layout.blocks.map((block, i) => (
-          <Block3D key={i} block={block} venue={venue} />
-        ))}
+      <div id="three-canvas-container" style={{ width: '100%', height: '460px', background: '#e2e8f0', borderRadius: 12, overflow: 'hidden', border: '1px solid var(--border)' }}>
+        <Canvas shadows dpr={[1, 1.5]} gl={{ preserveDrawingBuffer: true, antialias: true, powerPreference: 'high-performance' }} camera={{ position: [camDistance, camDistance, camDistance], fov: 46 }}>
+          <color attach="background" args={['#e2e8f0']} />
 
-        {/* Zone Labels */}
-        {layout.blocks.filter(b => b.type === 'zone').map((z, i) => (
-          <Text key={i} position={[z.x + z.w/2 - venue.width/2, 1.5, z.y + z.h/2 - venue.length/2]} fontSize={1.5} color="#ffffff">
-            {z.name}
-          </Text>
-        ))}
+          {/* Studio 3-Point + Hemisphere Lighting */}
+          <hemisphereLight args={['#ffffff', '#cbd5e1', 0.8]} />
+          <directionalLight
+            position={[30, 50, 30]}
+            intensity={1.3}
+            castShadow
+            shadow-mapSize={[1024, 1024]}
+            shadow-bias={-0.0005}
+          />
+          <directionalLight position={[-25, 25, -20]} intensity={0.45} color="#e0f2fe" />
 
-        <OrbitControls target={[0, 0, 0]} />
-      </Canvas>
+          <CameraRig preset={preset} venue={venue} />
+          <RoomEnvironment venue={venue} theme={theme} palette={palette} showDrapes={showDrapes} />
+
+          {layout.blocks.map((block, i) => (
+            <Block3D key={block.id || i} block={block} venue={venue} palette={palette} />
+          ))}
+
+          <ContactShadows frames={1} resolution={256} position={[0, 0.02, 0]} opacity={0.28} scale={Math.max(venue.width, venue.length) * 1.4} blur={2.2} />
+          <OrbitControls target={[0, 0, 0]} maxPolarAngle={Math.PI / 2 - 0.05} minDistance={8} maxDistance={160} enableDamping dampingFactor={0.08} />
+        </Canvas>
+      </div>
     </div>
   )
-}
+})
+
+export default ThreeLayout

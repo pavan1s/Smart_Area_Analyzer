@@ -13,9 +13,13 @@
     "@react-three/fiber": "^8.15.19",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "konva": "^10.14.0",
     "lucide-react": "^1.79.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-konva": "^18.2.16",
+    "recharts": "^3.11.3",
     "three": "^0.160.0"
   },
   "devDependencies": {
