@@ -17,6 +17,8 @@ from seed_data import seed
 
 app = Flask(__name__)
 CORS(app)
+from decoration_generation import decoration_api
+app.register_blueprint(decoration_api)
 
 
 def _ensure_schema():

@@ -1,0 +1,586 @@
+{
+  "Birthday": [
+    {
+      "id": "pastel",
+      "name": "Pastel Birthday",
+      "description": "Blush, lavender and sky blue; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Pastel Birthday: blush, lavender and sky blue palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "gold",
+      "name": "Black & Gold Birthday",
+      "description": "Black and champagne gold; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Black & Gold Birthday: black and champagne gold palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "rainbow",
+      "name": "Rainbow Party",
+      "description": "Rainbow brights; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Rainbow Party: rainbow brights palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "space-explorer",
+      "name": "Space Explorer",
+      "description": "Midnight blue, silver and violet; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Space Explorer: midnight blue, silver and violet palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "enchanted-garden",
+      "name": "Enchanted Garden",
+      "description": "Sage green and blush; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Enchanted Garden: sage green and blush palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "ocean-dreams",
+      "name": "Ocean Dreams",
+      "description": "Aqua, pearl and sea blue; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Ocean Dreams: aqua, pearl and sea blue palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "safari-celebration",
+      "name": "Safari Celebration",
+      "description": "Olive, sand and terracotta; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Safari Celebration: olive, sand and terracotta palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "candy-pop",
+      "name": "Candy Pop",
+      "description": "Candy pink, mint and lemon; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Candy Pop: candy pink, mint and lemon palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "butterfly-wishes",
+      "name": "Butterfly Wishes",
+      "description": "Lilac, pink and ivory; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Butterfly Wishes: lilac, pink and ivory palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "royal-purple",
+      "name": "Royal Purple",
+      "description": "Violet, ivory and gold; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Royal Purple: violet, ivory and gold palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "disco-sparkle",
+      "name": "Disco Sparkle",
+      "description": "Silver, magenta and black; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Disco Sparkle: silver, magenta and black palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "peach-picnic",
+      "name": "Peach Picnic",
+      "description": "Peach, cream and sage; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Peach Picnic: peach, cream and sage palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "superhero-colors",
+      "name": "Superhero Colors",
+      "description": "Red, blue and yellow; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Superhero Colors: red, blue and yellow palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "dinosaur-adventure",
+      "name": "Dinosaur Adventure",
+      "description": "Forest green, amber and cream; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Dinosaur Adventure: forest green, amber and cream palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "unicorn-glow",
+      "name": "Unicorn Glow",
+      "description": "Lavender, mint and rose; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Unicorn Glow: lavender, mint and rose palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "football-fever",
+      "name": "Football Fever",
+      "description": "Green, white and black; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Football Fever: green, white and black palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "rose-gold-glam",
+      "name": "Rose Gold Glam",
+      "description": "Rose gold, blush and white; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Rose Gold Glam: rose gold, blush and white palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "tropical-birthday",
+      "name": "Tropical Birthday",
+      "description": "Coral, turquoise and leaf green; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Tropical Birthday: coral, turquoise and leaf green palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "ice-blue-magic",
+      "name": "Ice Blue Magic",
+      "description": "Icy blue, white and silver; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Ice Blue Magic: icy blue, white and silver palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "sunshine-party",
+      "name": "Sunshine Party",
+      "description": "Yellow, cream and tangerine; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Sunshine Party: yellow, cream and tangerine palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "cherry-birthday",
+      "name": "Cherry Birthday",
+      "description": "Cherry red, pink and ivory; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Cherry Birthday: cherry red, pink and ivory palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "boho-birthday",
+      "name": "Boho Birthday",
+      "description": "Sand, rust and warm ivory; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Boho Birthday: sand, rust and warm ivory palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "neon-arcade",
+      "name": "Neon Arcade",
+      "description": "Electric cyan, hot pink and violet; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Neon Arcade: electric cyan, hot pink and violet palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "minimal-birthday",
+      "name": "Minimal Birthday",
+      "description": "Warm white, taupe and soft gold; balloon trim on existing stage/backdrop, table linens and small centerpieces.",
+      "prompt": "Minimal Birthday: warm white, taupe and soft gold palette, balloon trim on existing stage/backdrop, table linens and small centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    }
+  ],
+  "Wedding": [
+    {
+      "id": "floral",
+      "name": "Soft Floral",
+      "description": "Ivory and blush; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Soft Floral: ivory and blush palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "royal-maroon",
+      "name": "Royal Maroon",
+      "description": "Maroon and antique gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Royal Maroon: maroon and antique gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "jasmine-white",
+      "name": "Jasmine White",
+      "description": "White and leaf green; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Jasmine White: white and leaf green palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "terracotta-romance",
+      "name": "Terracotta Romance",
+      "description": "Terracotta and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Terracotta Romance: terracotta and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "sage-serenity",
+      "name": "Sage Serenity",
+      "description": "Sage and ivory; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Sage Serenity: sage and ivory palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "lavender-vows",
+      "name": "Lavender Vows",
+      "description": "Lavender and silver; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Lavender Vows: lavender and silver palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "champagne-elegance",
+      "name": "Champagne Elegance",
+      "description": "Champagne and pearl; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Champagne Elegance: champagne and pearl palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "emerald-luxe",
+      "name": "Emerald Luxe",
+      "description": "Emerald and gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Emerald Luxe: emerald and gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "peach-blossom",
+      "name": "Peach Blossom",
+      "description": "Peach and blush; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Peach Blossom: peach and blush palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "midnight-romance",
+      "name": "Midnight Romance",
+      "description": "Navy and gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Midnight Romance: navy and gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "rustic-rose",
+      "name": "Rustic Rose",
+      "description": "Dusty rose and wood brown; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Rustic Rose: dusty rose and wood brown palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "modern-monochrome",
+      "name": "Modern Monochrome",
+      "description": "White and charcoal; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Modern Monochrome: white and charcoal palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "coral-celebration",
+      "name": "Coral Celebration",
+      "description": "Coral and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Coral Celebration: coral and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "lotus-pink",
+      "name": "Lotus Pink",
+      "description": "Lotus pink and gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Lotus Pink: lotus pink and gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "sunset-wedding",
+      "name": "Sunset Wedding",
+      "description": "Amber, peach and rose; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Sunset Wedding: amber, peach and rose palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "blue-porcelain",
+      "name": "Blue Porcelain",
+      "description": "Blue and white; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Blue Porcelain: blue and white palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "ruby-velvet",
+      "name": "Ruby Velvet",
+      "description": "Ruby and champagne; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Ruby Velvet: ruby and champagne palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "garden-romance",
+      "name": "Garden Romance",
+      "description": "Green and ivory; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Garden Romance: green and ivory palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "pearl-minimal",
+      "name": "Pearl Minimal",
+      "description": "Pearl and taupe; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Pearl Minimal: pearl and taupe palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "golden-heritage",
+      "name": "Golden Heritage",
+      "description": "Saffron and antique gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Golden Heritage: saffron and antique gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "lilac-bloom",
+      "name": "Lilac Bloom",
+      "description": "Lilac and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Lilac Bloom: lilac and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "copper-glow",
+      "name": "Copper Glow",
+      "description": "Copper and blush; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Copper Glow: copper and blush palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "ivory-lace",
+      "name": "Ivory Lace",
+      "description": "Ivory and warm white; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Ivory Lace: ivory and warm white palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "plum-romance",
+      "name": "Plum Romance",
+      "description": "Plum and rose gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Plum Romance: plum and rose gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    }
+  ],
+  "Housewarming": [
+    {
+      "id": "marigold",
+      "name": "Marigold Welcome",
+      "description": "Marigold and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Marigold Welcome: marigold and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "mango-leaf-welcome",
+      "name": "Mango Leaf Welcome",
+      "description": "Leaf green and yellow; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Mango Leaf Welcome: leaf green and yellow palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "lotus-blessings",
+      "name": "Lotus Blessings",
+      "description": "Lotus pink and ivory; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Lotus Blessings: lotus pink and ivory palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "earth-brass",
+      "name": "Earth & Brass",
+      "description": "Terracotta and brass; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Earth & Brass: terracotta and brass palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "jasmine-morning",
+      "name": "Jasmine Morning",
+      "description": "White and green; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Jasmine Morning: white and green palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "saffron-glow",
+      "name": "Saffron Glow",
+      "description": "Saffron and gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Saffron Glow: saffron and gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "peacock-welcome",
+      "name": "Peacock Welcome",
+      "description": "Teal and royal blue; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Peacock Welcome: teal and royal blue palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "rustic-home",
+      "name": "Rustic Home",
+      "description": "Wood brown and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Rustic Home: wood brown and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "tulsi-green",
+      "name": "Tulsi Green",
+      "description": "Green and ivory; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Tulsi Green: green and ivory palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "rose-welcome",
+      "name": "Rose Welcome",
+      "description": "Rose and beige; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Rose Welcome: rose and beige palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "golden-threshold",
+      "name": "Golden Threshold",
+      "description": "Gold and warm white; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Golden Threshold: gold and warm white palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "coconut-grove",
+      "name": "Coconut Grove",
+      "description": "Green and sand; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Coconut Grove: green and sand palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "heritage-red",
+      "name": "Heritage Red",
+      "description": "Deep red and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Heritage Red: deep red and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "pastel-welcome",
+      "name": "Pastel Welcome",
+      "description": "Mint and peach; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Pastel Welcome: mint and peach palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "amber-evening",
+      "name": "Amber Evening",
+      "description": "Amber and taupe; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Amber Evening: amber and taupe palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "traditional-orange",
+      "name": "Traditional Orange",
+      "description": "Orange and green; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Traditional Orange: orange and green palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "ivory-calm",
+      "name": "Ivory Calm",
+      "description": "Ivory and beige; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Ivory Calm: ivory and beige palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "copper-warmth",
+      "name": "Copper Warmth",
+      "description": "Copper and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Copper Warmth: copper and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "festive-fuchsia",
+      "name": "Festive Fuchsia",
+      "description": "Fuchsia and gold; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Festive Fuchsia: fuchsia and gold palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "indigo-home",
+      "name": "Indigo Home",
+      "description": "Indigo and white; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Indigo Home: indigo and white palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "sunlit-yellow",
+      "name": "Sunlit Yellow",
+      "description": "Yellow and ivory; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Sunlit Yellow: yellow and ivory palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "sandalwood",
+      "name": "Sandalwood",
+      "description": "Sandalwood brown and cream; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Sandalwood: sandalwood brown and cream palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "blossom-welcome",
+      "name": "Blossom Welcome",
+      "description": "Pink and sage; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Blossom Welcome: pink and sage palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "contemporary-home",
+      "name": "Contemporary Home",
+      "description": "Charcoal and warm white; floral or fabric trim on existing focal zones, coordinated linens and low centerpieces.",
+      "prompt": "Contemporary Home: charcoal and warm white palette, floral or fabric trim on existing focal zones, coordinated linens and low centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    }
+  ],
+  "Corporate": [
+    {
+      "id": "modern",
+      "name": "Modern Corporate",
+      "description": "Navy and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Modern Corporate: navy and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "executive-gold",
+      "name": "Executive Gold",
+      "description": "Charcoal and gold; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Executive Gold: charcoal and gold palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "tech-cyan",
+      "name": "Tech Cyan",
+      "description": "Cyan and dark blue; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Tech Cyan: cyan and dark blue palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "emerald-summit",
+      "name": "Emerald Summit",
+      "description": "Emerald and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Emerald Summit: emerald and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "minimal-slate",
+      "name": "Minimal Slate",
+      "description": "Slate and ivory; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Minimal Slate: slate and ivory palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "innovation-violet",
+      "name": "Innovation Violet",
+      "description": "Violet and silver; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Innovation Violet: violet and silver palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "warm-networking",
+      "name": "Warm Networking",
+      "description": "Copper and navy; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Warm Networking: copper and navy palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "ocean-conference",
+      "name": "Ocean Conference",
+      "description": "Teal and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Ocean Conference: teal and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "silver-launch",
+      "name": "Silver Launch",
+      "description": "Silver and black; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Silver Launch: silver and black palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "sustainable-summit",
+      "name": "Sustainable Summit",
+      "description": "Sage and beige; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Sustainable Summit: sage and beige palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "blue-horizon",
+      "name": "Blue Horizon",
+      "description": "Blue and pearl; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Blue Horizon: blue and pearl palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "bold-coral",
+      "name": "Bold Coral",
+      "description": "Coral and charcoal; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Bold Coral: coral and charcoal palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "premium-burgundy",
+      "name": "Premium Burgundy",
+      "description": "Burgundy and cream; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Premium Burgundy: burgundy and cream palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "clean-graphite",
+      "name": "Clean Graphite",
+      "description": "Graphite and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Clean Graphite: graphite and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "amber-forum",
+      "name": "Amber Forum",
+      "description": "Amber and navy; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Amber Forum: amber and navy palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "digital-neon",
+      "name": "Digital Neon",
+      "description": "Cyan and violet; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Digital Neon: cyan and violet palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "pearl-conference",
+      "name": "Pearl Conference",
+      "description": "Pearl and silver; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Pearl Conference: pearl and silver palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "forest-forum",
+      "name": "Forest Forum",
+      "description": "Forest green and taupe; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Forest Forum: forest green and taupe palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "crimson-launch",
+      "name": "Crimson Launch",
+      "description": "Crimson and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Crimson Launch: crimson and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "champagne-gala",
+      "name": "Champagne Gala",
+      "description": "Champagne and charcoal; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Champagne Gala: champagne and charcoal palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "skyline-summit",
+      "name": "Skyline Summit",
+      "description": "Sky blue and slate; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Skyline Summit: sky blue and slate palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "copper-conference",
+      "name": "Copper Conference",
+      "description": "Copper and black; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Copper Conference: copper and black palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "mint-workshop",
+      "name": "Mint Workshop",
+      "description": "Mint and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Mint Workshop: mint and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    },
+    {
+      "id": "monochrome-studio",
+      "name": "Monochrome Studio",
+      "description": "Black and white; restrained fabric trim on existing stage, clean linens and small geometric centerpieces.",
+      "prompt": "Monochrome Studio: black and white palette, restrained fabric trim on existing stage, clean linens and small geometric centerpieces. Creative material textures and soft integrated lighting; attach accents only to mapped objects."
+    }
+  ]
+}

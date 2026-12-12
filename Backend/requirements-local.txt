@@ -1,0 +1,6 @@
+# CPU PyTorch is installed separately by setup-local-generator.ps1.
+diffusers==0.32.2
+transformers==4.48.3
+accelerate>=1.2,<1.4
+huggingface-hub>=0.27,<0.30
+safetensors>=0.4

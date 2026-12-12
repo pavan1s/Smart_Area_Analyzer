@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 venv/
 Backend/smart_area.db
+Backend/local-models/
+Backend/local-models/

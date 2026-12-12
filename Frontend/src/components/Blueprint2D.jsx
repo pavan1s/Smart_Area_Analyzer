@@ -22,7 +22,6 @@ function getCollisionReasons(blocks, W, L) {
   const map = new Map()
   for (let i = 0; i < blocks.length; i++) {
     const a = blocks[i]
-    if (a.type === 'aisle') continue
     const reasons = []
     if (a.x < -0.05 || a.y < -0.05 || a.x + a.w > W + 0.05 || a.y + a.h > L + 0.05) {
       reasons.push('Out of bounds')
@@ -30,6 +29,8 @@ function getCollisionReasons(blocks, W, L) {
     for (let j = 0; j < blocks.length; j++) {
       if (i === j) continue
       const b = blocks[j]
+      const isCirculation = block => block.type === 'aisle' || ['Entrance', 'Exit'].includes(block.name)
+      if (isCirculation(a) && isCirculation(b)) continue
       // Physical overlap check (tolerance -0.05 so tightly spaced 0.4ft Theatre rows never false-trigger)
       if (rectsOverlap(a, b, -0.05)) {
         reasons.push(b.name.replace(/ #\d+$/, ''))

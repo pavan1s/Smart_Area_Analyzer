@@ -38,6 +38,9 @@ async function get(path) {
 
 export const api = {
   health: () => get('/health'),
+  decorationConcepts: (theme) => get(`/decoration-concepts?theme=${encodeURIComponent(theme)}`),
+  decorationImage: (payload) => post('/decoration-image', payload),
+  decorationPlan: (payload) => post('/decoration-plan', payload),
   events: () => get('/events'),
   assets: () => get('/assets'),
   classify: (length, width) => post('/classify', { length, width }),

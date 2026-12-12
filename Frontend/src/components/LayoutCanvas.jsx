@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Layers, Box, Columns, Plus, X, ChevronDown, Check } from 'lucide-react'
 import ThreeLayout from './ThreeLayout'
 import Blueprint2D from './Blueprint2D'
 import HelpTip from './HelpTip'
+import DecorationGallery from './DecorationGallery'
 import { api } from '../api'
 import { formatINR } from '../utils/formatCurrency'
 
@@ -27,6 +28,7 @@ export default function LayoutCanvas({ venue, setVenue, seating, setSeating, gue
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [suggestFeedback, setSuggestFeedback] = useState(null)
+  const layoutRequest = useRef(0)
 
   useEffect(() => {
     setSelected(THEME_DEFAULTS[theme] || ['Stage Deck', 'Food Counter'])
@@ -40,17 +42,19 @@ export default function LayoutCanvas({ venue, setVenue, seating, setSeating, gue
   }, [venue.length, venue.width, guests, selected, seating])
 
   async function generateLayout(L = venue.length, W = venue.width, G = guests, S = seating, A = selected) {
+    const requestId = ++layoutRequest.current
     setLoading(true)
     setError(null)
     setSuggestFeedback(null)
     try {
       const data = await api.autoLayout(L, W, G, S, A)
+      if (requestId !== layoutRequest.current) return
       setLayout(data)
       onLayoutChange?.(data)
     } catch (e) {
-      setError(e.message)
+      if (requestId === layoutRequest.current) setError(e.message)
     } finally {
-      setLoading(false)
+      if (requestId === layoutRequest.current) setLoading(false)
     }
   }
 
@@ -255,6 +259,7 @@ export default function LayoutCanvas({ venue, setVenue, seating, setSeating, gue
           </span>
         </div>
       )}
+      <DecorationGallery venue={venue} theme={theme} seating={seating} guests={guests} blocks={layout?.blocks || []} layoutLoading={loading || layout?.seating_style !== seating} />
     </div>
   )
 }

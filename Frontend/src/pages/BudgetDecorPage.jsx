@@ -1,6 +1,5 @@
 import BudgetDistributor from '../components/BudgetDistributor'
 import DecorationList from '../components/DecorationList'
-import DecorationGallery from '../components/DecorationGallery'
 import { formatINR } from '../utils/formatCurrency'
 
 export default function BudgetDecorPage({ venue, theme, budget, guests, ecosystem, layoutSnapshot }) {
@@ -45,9 +44,6 @@ export default function BudgetDecorPage({ venue, theme, budget, guests, ecosyste
         </section>
       </div>
 
-      <section className="glass-panel">
-        <DecorationGallery venue={venue} theme={theme} guests={guests} />
-      </section>
     </>
   )
 }
