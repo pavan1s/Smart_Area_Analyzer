@@ -4,6 +4,7 @@ import binascii
 import io
 import json
 import os
+import random
 import socket
 import uuid
 from pathlib import Path
@@ -183,20 +184,87 @@ def preview_plan():
         return jsonify(error=str(exc)), 400
 
 
-def _free_pollinations_image(prompt_text: str):
-    """Fetch a free generated image via image.pollinations.ai without requiring paid balance."""
-    url = f'https://image.pollinations.ai/prompt/{quote(prompt_text)}?width=768&height=768&model=flux&nologo=true'
+def _validate_image_bytes(raw: bytes):
+    with Image.open(io.BytesIO(raw)) as image:
+        mime = Image.MIME.get(image.format)
+        if mime not in ('image/png', 'image/jpeg', 'image/webp'):
+            raise ValueError('Unsupported image format.')
+        image.verify()
+    return raw, mime
+
+
+def _build_ai_image_prompt(data, style, layout):
+    """Build a vivid, layout-accurate prompt for diffusion/flux image generation."""
+    seating_desc = {
+        'Theatre': 'rows of individual event chairs facing the stage with a central aisle',
+        'Round Table': 'round banquet tables dressed in crisp tablecloths with surrounding chairs and wide aisles',
+        'Dining': 'long rectangular banquet dining tables with neat rows of chairs',
+        'U-Shape': 'U-shaped conference tables facing the main focal stage',
+        'Cocktail': 'tall standing cocktail tables with open mingling space',
+    }.get(layout['seating'], 'neatly arranged guest seating')
+    zones = [o['name'] for o in layout['zones'] if o['type'] in ('stage', 'zone')]
+    zones_text = ', '.join(zones) if zones else 'main stage and entrance'
+    palette = style['description'].split(';')[0]
+    brief = (data.get('brief') or '').strip()[:240]
+    brief_part = f', {brief}' if brief else ''
+    return (
+        f"Architectural 3D isometric cutaway render of a {data['theme']} event hall "
+        f"({layout['width']}x{layout['length']} ft), {style['name']} theme, {palette} color palette, "
+        f"{seating_desc} for {layout['seats']} guests, featuring {zones_text}, "
+        f"warm ambient event lighting, realistic fabrics, floral and stage decor, clean white background, "
+        f"high detail architectural visualization{brief_part}"
+    )
+
+
+def _pollinations_generations_image(prompt_text: str, key: str, model: str):
+    """Generate a fresh AI image via gen.pollinations.ai/v1/images/generations with a random seed."""
+    seed = random.randint(1, 2_147_483_647)
+    if key:
+        payload = json.dumps({
+            'model': model,
+            'prompt': prompt_text,
+            'n': 1,
+            'size': '768x768',
+            'seed': seed,
+            'response_format': 'b64_json',
+        }).encode('utf-8')
+        req = Request(
+            'https://gen.pollinations.ai/v1/images/generations',
+            data=payload,
+            headers={
+                'Authorization': f'Bearer {key}',
+                'Content-Type': 'application/json',
+                'User-Agent': 'SmartVenue/1.0',
+            },
+            method='POST',
+        )
+        try:
+            with urlopen(req, timeout=90) as resp:
+                raw = resp.read(24 * 1024 * 1024 + 1)
+                if len(raw) <= 24 * 1024 * 1024:
+                    result = json.loads(raw)
+                    encoded = result['data'][0]['b64_json']
+                    return _validate_image_bytes(base64.b64decode(encoded, validate=True))
+        except Exception:
+            pass
+
+        # Secondary authenticated endpoint on gen.pollinations.ai
+        url = f'https://gen.pollinations.ai/image/{quote(prompt_text)}?width=768&height=768&model=flux&seed={seed}&nologo=true'
+        req = Request(url, headers={'Authorization': f'Bearer {key}', 'User-Agent': 'SmartVenue/1.0'})
+        with urlopen(req, timeout=90) as resp:
+            raw = resp.read(16 * 1024 * 1024 + 1)
+            if not raw or len(raw) > 16 * 1024 * 1024:
+                raise ValueError('Image response empty or oversized.')
+            return _validate_image_bytes(raw)
+
+    # Unauthenticated fallback if no API key is configured
+    url = f'https://image.pollinations.ai/prompt/{quote(prompt_text)}?width=768&height=768&model=flux&seed={seed}&nologo=true'
     req = Request(url, headers={'User-Agent': 'SmartVenue/1.0'})
     with urlopen(req, timeout=90) as resp:
         raw = resp.read(16 * 1024 * 1024 + 1)
         if not raw or len(raw) > 16 * 1024 * 1024:
             raise ValueError('Free image response empty or oversized.')
-        with Image.open(io.BytesIO(raw)) as img:
-            mime = Image.MIME.get(img.format)
-            if mime not in ('image/png', 'image/jpeg', 'image/webp'):
-                raise ValueError('Unsupported image format.')
-            img.verify()
-        return raw, mime
+        return _validate_image_bytes(raw)
 
 
 def _hex_rgb(hex_str):
@@ -404,12 +472,11 @@ def generate_image():
     if image_provider() != 'pollinations':
         return jsonify(error='IMAGE_PROVIDER must be local or pollinations.'), 503
     key = os.getenv('POLLINATIONS_API_KEY', '').strip()
-    concise_prompt = local_prompt(data, style, layout)
-    if data.get('brief'):
-        concise_prompt += f", {data['brief'][:120]}"
+    image_model = os.getenv('POLLINATIONS_IMAGE_MODEL', 'black-forest-labs/flux.1-schnell').strip() or 'black-forest-labs/flux.1-schnell'
+    ai_prompt = _build_ai_image_prompt(data, style, layout)
 
-    # 1. Try authenticated Pollinations edit endpoint if key is present
-    if key:
+    # 1. Try authenticated Pollinations edit endpoint only when a reference venue photo is uploaded
+    if key and data.get('reference_image'):
         fields = {'model': os.getenv('POLLINATIONS_EDIT_MODEL', 'google/gemini-2.5-flash-image'),
                   'prompt': prompt, 'n': 1, 'response_format': 'b64_json'}
         body, content_type = multipart(fields, images)
@@ -421,31 +488,29 @@ def generate_image():
                 if len(raw) <= 24 * 1024 * 1024:
                     result = json.loads(raw)
                     encoded = result['data'][0]['b64_json']
-                    content = base64.b64decode(encoded, validate=True)
-                    with Image.open(io.BytesIO(content)) as image:
-                        mime = Image.MIME.get(image.format)
-                        if mime in ('image/png', 'image/jpeg', 'image/webp'):
-                            image.verify()
-                            return jsonify(
-                                image=f'data:{mime};base64,' + base64.b64encode(content).decode(),
-                                name=style['name'],
-                                view='photo' if data.get('reference_image') else 'isometric',
-                                theme=data['theme'],
-                                seating=layout['seating'],
-                                warnings=layout['warnings'],
-                            )
+                    content, mime = _validate_image_bytes(base64.b64decode(encoded, validate=True))
+                    return jsonify(
+                        image=f'data:{mime};base64,' + base64.b64encode(content).decode(),
+                        name=style['name'],
+                        view='photo',
+                        theme=data['theme'],
+                        seating=layout['seating'],
+                        provider='pollinations-edit',
+                        warnings=layout['warnings'],
+                    )
         except Exception:
-            pass  # Fall through cleanly to free Pollinations flux endpoint
+            pass  # Fall through cleanly to Pollinations generations endpoint
 
-    # 2. Free Pollinations Flux generator (no balance required)
+    # 2. Pollinations AI image generation (uses gen.pollinations.ai/v1/images/generations + random seed)
     try:
-        content, mime = _free_pollinations_image(concise_prompt)
+        content, mime = _pollinations_generations_image(ai_prompt, key, image_model)
         return jsonify(
             image=f'data:{mime};base64,' + base64.b64encode(content).decode(),
             name=style['name'],
             view='photo' if data.get('reference_image') else 'isometric',
             theme=data['theme'],
             seating=layout['seating'],
+            provider='pollinations-ai',
             warnings=layout['warnings'],
         )
     except Exception:
@@ -458,5 +523,6 @@ def generate_image():
             view='photo' if data.get('reference_image') else 'isometric',
             theme=data['theme'],
             seating=layout['seating'],
-            warnings=layout['warnings'] + ['Generated using built-in 3D concept renderer (cloud AI requires balance).'],
+            provider='fallback-3d',
+            warnings=layout['warnings'] + ['Generated using built-in 3D concept renderer (cloud AI unavailable).'],
         )
